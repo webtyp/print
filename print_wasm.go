@@ -6,17 +6,26 @@ import "syscall/js"
 
 const (
 	pdfMIME           = "application/pdf"
+	htmlMIME          = "text/html;charset=utf-8"
 	cleanupFallbackMs = 60000
 )
 
 func printPDF(data []byte) error {
+	return printBlob(data, pdfMIME)
+}
+
+func printHTML(data []byte) error {
+	return printBlob(data, htmlMIME)
+}
+
+func printBlob(data []byte, mime string) error {
 	arr := js.Global().Get("Uint8Array").New(len(data))
 	js.CopyBytesToJS(arr, data)
 
 	parts := js.Global().Get("Array").New(1)
 	parts.SetIndex(0, arr)
 	opts := js.Global().Get("Object").New()
-	opts.Set("type", pdfMIME)
+	opts.Set("type", mime)
 
 	blob := js.Global().Get("Blob").New(parts, opts)
 	urlObj := js.Global().Get("URL")

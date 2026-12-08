@@ -41,3 +41,15 @@ func TestCapabilityDeclaresBlobMedia(t *testing.T) {
 		t.Fatalf("RenderJS() = %+v, want single BlobMedia capability script with empty Content", scripts)
 	}
 }
+
+func TestHTMLValidation(t *testing.T) {
+	if err := print.HTML(nil); err == nil {
+		t.Fatal("expected error for empty HTML")
+	}
+	if err := print.HTML([]byte("   \n\t ")); err == nil {
+		t.Fatal("expected error for whitespace-only HTML")
+	}
+	if err := print.HTML([]byte("<!doctype html><html><body>ok</body></html>")); err != nil {
+		t.Fatalf("valid HTML rejected: %v", err)
+	}
+}
