@@ -21,6 +21,6 @@ printer using the exact same call.
 
 ## CSP
 
-Importing `webtyp.com/print` declares `js.Script{BlobMedia: true}` to `sitec`,
-which enables `frame-src`/`img-src`/`media-src blob:` in `csp.json` for apps
-that use it while keeping other apps locked down.
+`print/buildassets` declares `js.Script{BlobMedia: true}` to `sitec`, which enables `frame-src`/`img-src`/`media-src
+blob:` in `csp.json` for apps that print, while other apps stay locked down. The browser work (hidden frame, print
+dialog, cleanup) is `dom.PrintFile` and `dom.PrintImage`; this package validates what it is given and hands it over.
