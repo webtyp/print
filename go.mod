@@ -8,3 +8,5 @@ require (
 )
 
 require webtyp.com/context v0.0.23 // indirect
+
+replace webtyp.com/dom => ../dom

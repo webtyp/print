@@ -1,12 +1,9 @@
-// Package print sends PDFs, HTML documents, and images straight to the browser's print dialog
+// Package print sends PDFs and images straight to the browser's print dialog
 // (or straight to the default printer when Chrome/Edge runs with --kiosk-printing
 // or Edge's SilentPrintingEnabled policy).
 //
 //	if err := print.PDF(reportBytes); err != nil {
 //		// invalid or empty PDF
-//	}
-//	if err := print.HTML(voucherHTML); err != nil {
-//		// empty HTML
 //	}
 //	if err := print.Image(photoURL); err != nil {
 //		// empty or unsafe image URL
@@ -14,32 +11,25 @@
 package print
 
 import (
-	"bytes"
 	"strings"
 
+	"webtyp.com/dom"
 	"webtyp.com/fmt"
 )
 
-const pdfHeader = "%PDF-"
+const (
+	pdfHeader = "%PDF-"
+	pdfMIME   = "application/pdf"
+)
 
 // PDF prints a PDF document from its raw bytes. It validates the %PDF- header
-// before creating a same-origin application/pdf blob URL so untrusted non-PDF
-// payloads are never framed.
+// before handing it to the browser, so untrusted non-PDF payloads are never framed.
 func PDF(data []byte) error {
 	if err := validatePDF(data); err != nil {
 		return err
 	}
-	return printPDF(data)
-}
-
-// HTML prints a self-contained HTML document (which may carry @page rules for
-// paper sizes such as 80 mm thermal rolls, Letter, or A4) via a hidden same-origin
-// text/html blob URL iframe.
-func HTML(data []byte) error {
-	if len(bytes.TrimSpace(data)) == 0 {
-		return fmt.Err("document", "empty")
-	}
-	return printHTML(data)
+	dom.PrintFile(data, pdfMIME)
+	return nil
 }
 
 // Image prints a single image from its URL (relative path, http/https, blob:,
@@ -49,7 +39,8 @@ func Image(url string) error {
 	if err != nil {
 		return err
 	}
-	return printImage(clean)
+	dom.PrintImage(clean)
+	return nil
 }
 
 func validatePDF(data []byte) error {
