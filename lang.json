@@ -2,7 +2,7 @@
   "languages": ["es", "zh", "hi", "ar", "pt", "fr", "de", "ru"],
   "keys": {
     "address": ["Dirección", "", "", "", "", "", "", ""],
-    "document": ["Documento", "", "", "", "", "", "", ""],
+    "document": ["Documento", "文档", "दस्तावेज़", "مستند", "Documento", "Document", "Dokument", "Документ"],
     "empty": ["Vacío", "", "", "", "", "", "", ""],
     "format": ["Formato", "", "", "", "", "", "", ""],
     "image": ["Imagen", "", "", "", "", "", "", ""],
